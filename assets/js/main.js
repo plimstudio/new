@@ -2,9 +2,31 @@
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+menuToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const isOpen = navLinks.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
 navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => navLinks.classList.remove('active'));
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && e.target !== menuToggle) {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 960 && navLinks.classList.contains('active')) {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
 });
 
 // --- Pré-seleção de pacote no formulário ---
@@ -48,9 +70,48 @@ document.getElementById('contactForm').addEventListener('submit', (e) => {
   document.getElementById('formSuccess').style.display = 'block';
 });
 
-// --- Controle de som do vídeo na primeira dobra ---
+// --- Reprodução automática (desktop + mobile) e controle de som do vídeo na primeira dobra ---
 const heroVideo = document.getElementById('heroVideo');
 const heroSoundToggle = document.getElementById('heroSoundToggle');
+
+if (heroVideo) {
+  // Garante compatibilidade com iOS Safari e Android Chrome para autoplay imediato
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.playsInline = true;
+  heroVideo.setAttribute('muted', '');
+  heroVideo.setAttribute('playsinline', '');
+  heroVideo.setAttribute('webkit-playsinline', '');
+
+  const tryAutoplayHero = () => {
+    const playPromise = heroVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Fallback caso o modo de economia de energia do celular segure o primeiro play()
+        const resumeOnInteraction = () => {
+          heroVideo.play().catch(() => {});
+        };
+        window.addEventListener('touchstart', resumeOnInteraction, { once: true, passive: true });
+        window.addEventListener('pointerdown', resumeOnInteraction, { once: true, passive: true });
+        window.addEventListener('scroll', resumeOnInteraction, { once: true, passive: true });
+      });
+    }
+  };
+
+  if (heroVideo.readyState >= 2) {
+    tryAutoplayHero();
+  } else {
+    heroVideo.addEventListener('loadedmetadata', tryAutoplayHero, { once: true });
+    heroVideo.addEventListener('canplay', tryAutoplayHero, { once: true });
+    tryAutoplayHero();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
+  });
+}
 
 if (heroVideo && heroSoundToggle) {
   heroSoundToggle.addEventListener('click', () => {

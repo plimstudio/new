@@ -20,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -27,7 +28,7 @@ body {
   color: var(--white);
   font-family: 'Plus Jakarta Sans', sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, .brand {
@@ -145,13 +146,14 @@ header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   list-style: none;
 }
 
 .nav-links a {
   font-size: 0.9rem;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -174,6 +176,7 @@ header {
 section {
   padding: 96px 0;
   position: relative;
+  scroll-margin-top: 84px;
 }
 
 .section-header {
@@ -214,10 +217,10 @@ section {
 
 /* Hero / Início + Flashs de Câmera */
 #inicio {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-top: 120px;
+  padding-top: 112px;
   overflow: hidden;
   background:
     radial-gradient(circle at 15% 20%, rgba(0, 229, 212, 0.14), transparent 40%),
@@ -347,9 +350,16 @@ section {
   align-items: center;
 }
 
+.hero-grid > *,
+.founder-box > *,
+.booth-container > *,
+.contact-wrapper > * {
+  min-width: 0;
+}
+
 .hero-content h1 {
-  font-size: clamp(2.4rem, 4.8vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 4.6vw, 3.85rem);
+  line-height: 1.12;
   margin-bottom: 20px;
 }
 
@@ -376,6 +386,7 @@ section {
   position: relative;
   width: 100%;
   max-width: 360px;
+  margin: 0 auto;
   justify-self: center;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -388,18 +399,17 @@ section {
 .hero-visual-frame {
   position: relative;
   aspect-ratio: 9/16;
-  max-height: 560px;
   width: 100%;
   border-radius: 16px;
   border: 1px solid rgba(0, 229, 212, 0.45);
   background: #06090c;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 
 .hero-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -709,6 +719,8 @@ section {
 #stripCanvas {
   width: 100%;
   max-width: 240px;
+  height: auto;
+  display: block;
   border-radius: 10px;
   box-shadow: 0 0 22px rgba(0, 229, 212, 0.25);
   background: #0b0f13;
@@ -792,13 +804,6 @@ section {
   box-shadow: 0 16px 36px rgba(0, 229, 212, 0.28), 0 0 26px rgba(0, 229, 212, 0.32);
 }
 
-.product-card:hover {
-  border-color: var(--turquoise);
-  background: var(--bg-card-hover);
-  transform: translateY(-8px);
-  box-shadow: 0 16px 36px rgba(0, 229, 212, 0.28), 0 0 26px rgba(0, 229, 212, 0.32);
-}
-
 .product-card.featured {
   border-color: var(--turquoise);
   box-shadow: 0 0 32px rgba(0, 229, 212, 0.24);
@@ -871,6 +876,7 @@ section {
 
 .form-group {
   margin-bottom: 18px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -885,13 +891,14 @@ section {
 .form-group select,
 .form-group textarea {
   width: 100%;
+  max-width: 100%;
   padding: 13px 16px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: #080c10;
   color: var(--white);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -995,12 +1002,69 @@ footer {
   }
 }
 
+@media (max-width: 1080px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.86rem;
+  }
+}
+
 @media (max-width: 960px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    background: rgba(7, 9, 11, 0.98);
+    backdrop-filter: blur(14px);
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 20px 26px;
+    border-bottom: 1px solid var(--border-led);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 0.98rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
   .hero-grid,
   .founder-box,
   .booth-container,
   .contact-wrapper {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-content p {
+    max-width: 100%;
+  }
+
+  .founder-photo {
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
   }
 
   .about-grid {
@@ -1017,28 +1081,56 @@ footer {
 }
 
 @media (max-width: 680px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    background: #07090b;
-    flex-direction: column;
-    padding: 20px;
-    border-bottom: 1px solid var(--border-led);
+  section {
+    padding: 64px 0;
   }
 
-  .nav-links.active {
-    display: flex;
+  #inicio {
+    padding-top: 98px;
+    padding-bottom: 56px;
   }
 
-  .menu-toggle {
-    display: block;
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-header p,
+  .hero-content p {
+    font-size: 0.98rem;
   }
 
   .brand-logo {
     height: 42px;
+  }
+
+  .hero-visual {
+    max-width: 310px;
+    padding: 14px;
+  }
+
+  .card,
+  .step-card,
+  .product-card,
+  .form-card,
+  .booth-container,
+  .founder-box {
+    padding: 22px;
+  }
+
+  .founder-content h3 {
+    font-size: 1.45rem;
+  }
+
+  .countdown-overlay {
+    font-size: 3.6rem;
+  }
+
+  .booth-controls {
+    flex-direction: column;
+  }
+
+  .booth-controls .btn {
+    width: 100%;
   }
 
   .about-grid,
@@ -1051,15 +1143,42 @@ footer {
     flex: 1 1 100%;
   }
 
+  footer {
+    padding: 28px 0 88px;
+  }
+
   .whatsapp-float {
-    right: 18px;
-    bottom: 18px;
-    width: 54px;
-    height: 54px;
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
   }
 
   .whatsapp-float svg {
-    width: 26px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: 92%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .product-actions-dual {
+    grid-template-columns: 1fr;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    padding: 5px 12px;
   }
 }
