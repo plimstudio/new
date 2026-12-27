@@ -29,12 +29,143 @@ window.addEventListener('resize', () => {
   }
 });
 
-// --- Pré-seleção de pacote no formulário ---
+// --- Catálogo de Produtos: Abas, Seletor de Duração, Preços e Adicionais ---
+const PRODUCT_PRICES = {
+  'Cabine Fotográfica': { 2: '1.600,00', 3: '1.800,00', 4: '2.000,00' },
+  'Totem Fotográfico': { 2: '1.500,00', 3: '1.700,00', 4: '1.900,00' },
+  'Espelho Fotográfico': { 2: '1.700,00', 3: '1.900,00', 4: '2.100,00' },
+  'Totem sem Revelação': { 2: '1.300,00', 3: '1.400,00', 4: '1.500,00' },
+  'Plataforma 360°': { 2: '1.050,00', 3: '1.150,00', 4: '1.250,00' }
+};
+
+let globalHours = '3';
+const selectedAddons = new Set();
+
+// Abas: Experiências | Itens Adicionais
+const catalogTabs = document.querySelectorAll('.catalog-tab');
+const catalogPanels = {
+  experiencias: document.getElementById('panel-experiencias'),
+  adicionais: document.getElementById('panel-adicionais')
+};
+
+catalogTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const targetKey = tab.getAttribute('data-tab');
+    catalogTabs.forEach((t) => {
+      const isActive = t === tab;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', String(isActive));
+    });
+    Object.entries(catalogPanels).forEach(([key, panel]) => {
+      if (!panel) return;
+      const isActive = key === targetKey;
+      panel.hidden = !isActive;
+      panel.classList.toggle('active', isActive);
+    });
+  });
+});
+
+function updateCardDuration(card, hours) {
+  const price = card.getAttribute(`data-price-${hours}`);
+  if (!price) return;
+
+  const valueEl = card.querySelector('.price-value');
+  const unitEl = card.querySelector('.price-unit');
+  if (valueEl) {
+    valueEl.textContent = price;
+    valueEl.classList.remove('price-flash');
+    void valueEl.offsetWidth;
+    valueEl.classList.add('price-flash');
+    setTimeout(() => valueEl.classList.remove('price-flash'), 320);
+  }
+  if (unitEl) {
+    unitEl.textContent = `/ ${hours} horas`;
+  }
+  card.setAttribute('data-selected-hours', hours);
+
+  card.querySelectorAll('.tier-chip').forEach((chip) => {
+    chip.classList.toggle('active', chip.getAttribute('data-hours') === String(hours));
+  });
+}
+
+// Seletor global de duração (atualiza todos os cards)
+document.querySelectorAll('.duration-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    globalHours = pill.getAttribute('data-hours');
+    document.querySelectorAll('.duration-pill').forEach((p) => {
+      p.classList.toggle('active', p === pill);
+    });
+    document.querySelectorAll('.product-card[data-product]').forEach((card) => {
+      updateCardDuration(card, globalHours);
+    });
+    const duracaoSelect = document.getElementById('duracao');
+    if (duracaoSelect) duracaoSelect.value = globalHours;
+  });
+});
+
+// Mini seletor individual dentro de cada card
+document.querySelectorAll('.product-card[data-product]').forEach((card) => {
+  card.setAttribute('data-selected-hours', globalHours);
+  card.querySelectorAll('.tier-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      updateCardDuration(card, chip.getAttribute('data-hours'));
+    });
+  });
+});
+
+// Pré-seleção de pacote + duração no formulário
 document.querySelectorAll('.select-package').forEach((btn) => {
   btn.addEventListener('click', () => {
     const pkg = btn.getAttribute('data-package');
-    document.getElementById('pacote').value = pkg;
+    const card = btn.closest('.product-card');
+    const hours = (card && card.getAttribute('data-selected-hours')) || globalHours;
+
+    const pacoteSelect = document.getElementById('pacote');
+    const duracaoSelect = document.getElementById('duracao');
+    if (pacoteSelect) pacoteSelect.value = pkg;
+    if (duracaoSelect) duracaoSelect.value = hours;
+
     document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Seleção de Itens Adicionais
+const addonsSummaryText = document.getElementById('addonsSummaryText');
+const formAddonsPreview = document.getElementById('formAddonsPreview');
+const formAddonsList = document.getElementById('formAddonsList');
+
+function syncAddonsUI() {
+  const list = Array.from(selectedAddons);
+  if (addonsSummaryText) {
+    addonsSummaryText.textContent =
+      list.length > 0
+        ? `Adicionais incluídos no seu orçamento: ${list.join(' + ')}.`
+        : 'Selecione os adicionais desejados para incluí-los automaticamente no seu orçamento.';
+  }
+  if (formAddonsPreview && formAddonsList) {
+    if (list.length > 0) {
+      formAddonsList.textContent = list.join(', ');
+      formAddonsPreview.hidden = false;
+    } else {
+      formAddonsList.textContent = '';
+      formAddonsPreview.hidden = true;
+    }
+  }
+}
+
+document.querySelectorAll('.toggle-addon').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const addon = btn.getAttribute('data-addon');
+    if (selectedAddons.has(addon)) {
+      selectedAddons.delete(addon);
+      btn.classList.remove('selected');
+      btn.textContent = '+ Incluir no orçamento';
+    } else {
+      selectedAddons.add(addon);
+      btn.classList.add('selected');
+      btn.textContent = '✓ Incluído no orçamento';
+    }
+    syncAddonsUI();
   });
 });
 
@@ -47,6 +178,7 @@ document.getElementById('contactForm').addEventListener('submit', (e) => {
   const nome = document.getElementById('nome').value.trim();
   const whatsapp = document.getElementById('whatsapp').value.trim();
   const dataEvento = document.getElementById('dataEvento').value;
+  const duracao = document.getElementById('duracao') ? document.getElementById('duracao').value : '3';
   const pacote = document.getElementById('pacote').value;
   const mensagem = document.getElementById('mensagem').value.trim();
 
@@ -54,13 +186,22 @@ document.getElementById('contactForm').addEventListener('submit', (e) => {
     ? dataEvento.split('-').reverse().join('/')
     : 'Não informada';
 
+  const valorRef =
+    PRODUCT_PRICES[pacote] && PRODUCT_PRICES[pacote][duracao]
+      ? ` (R$ ${PRODUCT_PRICES[pacote][duracao]})`
+      : '';
+
+  const adicionais = Array.from(selectedAddons);
+
   const texto = [
-    'Olá, New Photo Cabine! Gostaria de solicitar um orçamento:',
-    `• Nome: ${nome}`,
-    `• WhatsApp: ${whatsapp}`,
-    `• Data do evento: ${dataFormatada}`,
-    `• Experiência: ${pacote}`,
-    mensagem ? `• Detalhes: ${mensagem}` : ''
+    'Olá, Equipe New Photo Cabine! Gostaria de solicitar um orçamento:',
+    `• Meu nome é: ${nome}`,
+    `• Meu WhatsApp é: ${whatsapp}`,
+    `• Meu evento será em: ${dataFormatada}`,
+    `• Quero contratar: ${pacote}`,
+    `• Duração: ${duracao} horas${valorRef}`,
+    adicionais.length > 0 ? `• Itens adicionais: ${adicionais.join(', ')}` : '',
+    mensagem ? `• Mais detalhes do meu evento: ${mensagem}` : ''
   ]
     .filter(Boolean)
     .join('\n');
