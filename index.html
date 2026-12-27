@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Photo Cabine </title>
+    <link rel="icon" type="image/png" href="assets/imgs/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/imgs/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#inicio" class="brand" aria-label="New Photo Cabine - Início">
+                <img src="assets/imgs/logo.png" alt="New Photo Cabine" class="brand-logo" />
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#por-tras">Por Trás da New</a></li>
+                <li><a href="#jornada">Como Contratar</a></li>
+                <li><a href="#cabine">Experiência Virtual</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#contato" class="btn btn-outline" style="padding: 8px 18px;">Orçamento</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. Início -->
+    <section id="inicio">
+        <div class="hero-flashes" id="heroFlashes" aria-hidden="true">
+            <div class="hero-ambient-flash" id="heroAmbientFlash"></div>
+        </div>
+
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="tag">• Experiências Fotográficas para Eventos •</span>
+                <h1>Eternize seu evento em <span class="neon-text">memórias instantâneas</span></h1>
+                <p>A New Photo Cabine leva tecnologia, iluminação de LED e muita diversão para casamentos, formaturas,
+                    aniversários e eventos corporativos. Fotos Instantâneas, Plataforma 360 e Cascata de Chocolate!</p>
+                <div class="hero-actions">
+                    <a href="#cabine" class="btn btn-primary">Experiência Virtual</a>
+                    <a href="#produtos" class="btn btn-outline">Conhecer Produtos</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-visual-frame hero-video-frame">
+                    <video id="heroVideo" class="hero-video" src="assets/videos/hero-cabine.mp4" autoplay loop muted
+                        playsinline preload="metadata"></video>
+                    <button type="button" id="heroSoundToggle" class="hero-sound-toggle"
+                        aria-label="Ativar som do vídeo" title="Ativar som">
+                        <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                        <svg class="icon-unmuted" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="hero-visual-caption">
+                    <span class="led-badge">• Plataforma 360 •</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Sobre Nós -->
+    <section id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Sobre Nós</span>
+                <h2> Momentos especiais que se tornam <span class="neon-text">lembranças!</span></h2>
+                <p>Levamos diversão, interatividade e experiências únicas para o seu evento, com fotos instantâneas,
+                    plataforma 360° e cascata de chocolate.</p>
+                <p>Tudo pensado para surpreender seus convidados e tornar cada celebração inesquecível.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="card">
+                    <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" class="bi bi-camera2" viewBox="0 0 16 16">
+                            <path d="M5 8c0-1.657 2.343-3 4-3V4a4 4 0 0 0-4 4" />
+                            <path
+                                d="M12.318 3h2.015C15.253 3 16 3.746 16 4.667v6.666c0 .92-.746 1.667-1.667 1.667h-2.015A5.97 5.97 0 0 1 9 14a5.97 5.97 0 0 1-3.318-1H1.667C.747 13 0 12.254 0 11.333V4.667C0 3.747.746 3 1.667 3H2a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1h.682A5.97 5.97 0 0 1 9 2c1.227 0 2.367.368 3.318 1M2 4.5a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0M14 8A5 5 0 1 0 4 8a5 5 0 0 0 10 0" />
+                        </svg></div>
+                    <h3>Qualidade Instantânea</h3>
+                    <p>Equipamentos profissionais, iluminação e impressão de alta definição em poucos segundos, você
+                        leva sua foto na hora.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" class="bi bi-camera2" viewBox="0 0 16 16">
+                            <path d="M5 8c0-1.657 2.343-3 4-3V4a4 4 0 0 0-4 4" />
+                            <path
+                                d="M12.318 3h2.015C15.253 3 16 3.746 16 4.667v6.666c0 .92-.746 1.667-1.667 1.667h-2.015A5.97 5.97 0 0 1 9 14a5.97 5.97 0 0 1-3.318-1H1.667C.747 13 0 12.254 0 11.333V4.667C0 3.747.746 3 1.667 3H2a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1h.682A5.97 5.97 0 0 1 9 2c1.227 0 2.367.368 3.318 1M2 4.5a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0M14 8A5 5 0 1 0 4 8a5 5 0 0 0 10 0" />
+                        </svg></div>
+                    <h3>Moldura Personalizada</h3>
+                    <p>Criamos a arte do vídeo ou foto combinando com a identidade visual, cores e tema do seu evento.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" class="bi bi-camera2" viewBox="0 0 16 16">
+                            <path d="M5 8c0-1.657 2.343-3 4-3V4a4 4 0 0 0-4 4" />
+                            <path
+                                d="M12.318 3h2.015C15.253 3 16 3.746 16 4.667v6.666c0 .92-.746 1.667-1.667 1.667h-2.015A5.97 5.97 0 0 1 9 14a5.97 5.97 0 0 1-3.318-1H1.667C.747 13 0 12.254 0 11.333V4.667C0 3.747.746 3 1.667 3H2a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1h.682A5.97 5.97 0 0 1 9 2c1.227 0 2.367.368 3.318 1M2 4.5a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0M14 8A5 5 0 1 0 4 8a5 5 0 0 0 10 0" />
+                        </svg></div>
+                    <h3>Atendimento VIP</h3>
+                    <p>Equipe presente durante o evento para auxiliar os convidados, organizar a fila e garantir a
+                        melhor entrega.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Por Trás da New -->
+    <section id="por-tras">
+        <div class="container">
+            <div class="founder-box">
+                <div class="founder-photo">
+                    <img src="assets/imgs/ceo.jpeg" alt="CEO e fundadora da New Photo Cabine" class="founder-img" />
+                </div>
+                <div class="founder-content">
+                    <span class="tag">Por Trás da New</span>
+                    <h3>A mente e o coração por trás de cada clique</h3>
+                    <span class="founder-role">CEO • New Photo Cabine</span>
+                    <p>Por trás de cada experiência, uma história.</p>
+
+                    <p>À frente da New Photo Cabine está <span class="neon-text">Brendha Florenzano,</span> formada em
+                        Engenharia Civil, mas que
+                        encontrou nos eventos uma paixão capaz de transformar sua trajetória profissional.</p>
+
+                    <p>O que começou como um interesse especial pelo universo das celebrações tornou-se o propósito de
+                        levar alegria, diversão e experiências únicas para momentos importantes na vida das pessoas.</p>
+
+                    <p>Hoje, Brendha une seu olhar atento aos detalhes, criatividade e paixão por realizar para
+                        transformar cada evento em uma ocasião ainda mais especial.</p>
+
+                    <p>Afinal, mais do que oferecer serviços, a New Photo Cabine nasceu para criar <span class="neon-text">experiências que
+                        merecem ser lembradas.</span></p>
+                    <p>Nosso propósito é ir além de um equipamento no canto do salão, queremos ser o ponto alto da
+                        festa, onde amigos, família e colegas se reúnem para rir e levar um pedaço daquela noite para
+                        casa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Jornada do Cliente -->
+    <section id="jornada">
+        <div class="hero-flashes" id="jornadaFlashes" aria-hidden="true">
+            <div class="hero-ambient-flash" id="jornadaAmbientFlash"></div>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Jornada do Cliente</span>
+                <h2>Como funciona do <span class="neon-text">início ao clique</span></h2>
+                <p>Um processo simples, transparente e pensado para você curtir seu evento sem preocupações.</p>
+            </div>
+
+            <div class="journey-grid">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Escolha o Pacote</h3>
+                    <p>Defina a experiência ideal para o seu tipo de evento e a duração desejada.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Personalização</h3>
+                    <p>Aprovamos juntos a moldura exclusiva das fotos e os detalhes visuais do evento.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Montagem &amp; Festa</h3>
+                    <p>Chegamos com antecedência, montamos a estrutura LED e cuidamos de tudo na hora.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">04</span>
+                    <h3>Memórias na Mão</h3>
+                    <p>Convidados levam as fotos impressas e recebem versão digital para postar na hora.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Seção Imersiva: Cabine de Fotos Virtual -->
+    <section id="cabine">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Experiência Interativa</span>
+                <h2>Entre na nossa <span class="neon-text">Cabine Virtual</span></h2>
+                <p>Faça um teste agora mesmo: ative a câmera, tire sua tirinha com 3 poses em LED turquesa e baixe sua
+                    lembrança. <strong>Limite de 1 tirinha por visitante.</strong></p>
+            </div>
+
+            <div class="booth-container">
+                <div>
+                    <div class="camera-stage">
+                        <video id="video" autoplay playsinline muted></video>
+                        <div class="countdown-overlay" id="countdownOverlay">3</div>
+                        <div class="flash-overlay" id="flashOverlay"></div>
+                    </div>
+
+                    <div class="booth-controls" id="boothControls">
+                        <button class="btn btn-outline" id="startCamBtn">1. Ativar Câmera</button>
+                        <button class="btn btn-primary" id="takeStripBtn" disabled>2. Tirar Tirinha (3 poses)</button>
+                    </div>
+                    <p class="booth-status" id="boothStatus">Clique em "Ativar Câmera" para começar sua experiência.</p>
+
+                    <!-- Card de bloqueio após 1 uso -->
+                    <div class="locked-card" id="lockedCard">
+                        <h3>Gostou? Tenha a <span class="neon-text">New</span> em seu evento!</h3>
+                        <p>Você já garantiu sua tirinha gratuita de teste nesta visita. Agora imagine essa experiência
+                            com iluminação LED real e impressão na hora na sua festa!</p>
+                        <a href="#contato" class="btn btn-primary">Quero um Orçamento</a>
+                        <br />
+                        <button class="reset-test-link" id="resetTestBtn">Reiniciar teste (apenas para
+                            demonstração)</button>
+                    </div>
+                </div>
+
+                <div class="strip-preview-box">
+                    <canvas id="stripCanvas" width="320" height="820"></canvas>
+                    <a id="downloadStripBtn" class="btn btn-primary" download="new-photo-cabine-tirinha.png"
+                        style="display: none;">
+                        ⬇️ Baixar Minha Tirinha
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Produtos & Experiências -->
+    <section id="produtos">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Produtos &amp; Experiências</span>
+                <h2>Escolha o formato ideal para o <span class="neon-text">seu evento</span></h2>
+                <p>Clique em um dos pacotes abaixo para já preencher automaticamente seu interesse no formulário de
+                    orçamento.</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div>
+                        <h3>Cabine de Fotos</h3>
+                        <p>Clássica, divertida e envolvente: um espaço exclusivo para os convidados posarem com
+                            privacidade e levarem a lembrança na hora.</p>
+                        <ul class="product-features">
+                            <li>Impressão instantânea ilimitada</li>
+                            <li>Moldura personalizada com o tema do evento</li>
+                            <li>Iluminação calibrada + acessórios divertidos</li>
+                            <li>Monitor de apoio durante todo o evento</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline select-package" data-package="Cabine de Fotos">Quero este
+                        pacote</button>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Totem de Fotos</h3>
+                        <p>Compacto, moderno e versátil — ideal para espaços mais enxutos, aniversários e eventos
+                            corporativos com fluxo ágil.</p>
+                        <ul class="product-features">
+                            <li>Estrutura elegante que ocupa pouco espaço</li>
+                            <li>Impressão instantânea em alta definição</li>
+                            <li>Moldura personalizada + versão digital</li>
+                            <li>Monitor de apoio para auxiliar os convidados</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline select-package" data-package="Totem de Fotos">Quero este
+                        pacote</button>
+                </div>
+
+                <div class="product-card featured">
+                    <div>
+                        <span class="tag">Com ou Sem LED</span>
+                        <h3>Plataforma 360</h3>
+                        <p>Vídeos dinâmicos em câmera lenta que viram o ponto alto da festa e ficam prontos na hora para
+                            postar nas redes sociais.</p>
+                        <ul class="product-features">
+                            <li>Contratação flexível: com estrutura de LED ou sem LED</li>
+                            <li>Edição automática com música e moldura exclusiva</li>
+                            <li>Entrega digital instantânea via QR Code</li>
+                            <li>Equipe dedicada para operar e animar os convidados</li>
+                        </ul>
+                    </div>
+                    <div class="product-actions-dual">
+                        <button class="btn btn-primary select-package" data-package="Plataforma 360 (com LED)">Com
+                            LED</button>
+                        <button class="btn btn-outline select-package" data-package="Plataforma 360 (sem LED)">Sem
+                            LED</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Espelho Interativo</h3>
+                        <p>Sofisticação e tecnologia em tamanho real com animações touch, perfeito para casamentos,
+                            debutantes e eventos de gala.</p>
+                        <ul class="product-features">
+                            <li>Espelho de corpo inteiro com tela interativa</li>
+                            <li>Animações divertidas e personalização na tela</li>
+                            <li>Impressão instantânea com moldura exclusiva</li>
+                            <li>Atendimento VIP durante todo o evento</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline select-package" data-package="Espelho Interativo">Quero este
+                        pacote</button>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Cascata de Chocolate</h3>
+                        <p>Um toque irresistível e sofisticado para adoçar o evento e encantar convidados de todas as
+                            idades durante a festa.</p>
+                        <ul class="product-features">
+                            <li>Chocolate nobre em cascata contínua</li>
+                            <li>Frutas frescas e acompanhamentos selecionados</li>
+                            <li>Montagem elegante integrada à decoração</li>
+                            <li>Atendente dedicado para reposição e suporte</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline select-package" data-package="Cascata de Chocolate">Quero este
+                        pacote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contato -->
+    <section id="contato">
+        <div class="container contact-wrapper">
+            <div class="contact-info">
+                <span class="tag">Contato</span>
+                <h3>Vamos registrar o seu <span class="neon-text">próximo evento?</span></h3>
+                <p>Preencha os dados ao lado e retornaremos nossa proposta personalizada para a sua data.</p>
+                <p><strong>Instagram:</strong> <a href="https://www.instagram.com/newphotocabine/" target="_blank"
+                        rel="noopener noreferrer" class="neon-text">@newphotocabine</a></p>
+                <p><strong>WhatsApp:</strong> <a
+                        href="https://wa.me/5518991976233?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20a%20New%20Photo%20Cabine."
+                        target="_blank" rel="noopener noreferrer" class="neon-text">(18) 99197-6233</a></p>
+            </div>
+
+            <div class="form-card">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Seu nome</label>
+                            <input type="text" id="nome" placeholder="Ex.: Ana Paula" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp</label>
+                            <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataEvento">Data do evento</label>
+                            <input type="date" id="dataEvento" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="pacote">Experiência de interesse</label>
+                            <select id="pacote" required>
+                                <option value="">Selecione...</option>
+                                <option value="Cabine de Fotos">Cabine de Fotos</option>
+                                <option value="Totem de Fotos">Totem de Fotos</option>
+                                <option value="Plataforma 360 (com LED)">Plataforma 360 (com LED)</option>
+                                <option value="Plataforma 360 (sem LED)">Plataforma 360 (sem LED)</option>
+                                <option value="Espelho Interativo">Espelho Interativo</option>
+                                <option value="Cascata de Chocolate">Cascata de Chocolate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Conte um pouco sobre seu evento</label>
+                        <textarea id="mensagem" rows="4"
+                            placeholder="Local, tipo de evento, número estimado de convidados..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar</button>
+                    <div class="form-success" id="formSuccess">
+                        Obrigada! Abrimos seu atendimento no WhatsApp da New Photo Cabine com os dados do seu evento.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="assets/imgs/logo.png" alt="New Photo Cabine" class="footer-logo" />
+            <p>© 2026 <strong class="neon-text">New Photo Cabine</strong> — Criado por <a
+                    href="https://plimstudio.com.br"> Plim Studio.</a> </p>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5518991976233?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20a%20New%20Photo%20Cabine."
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="Falar com a New Photo Cabine no WhatsApp" title="Falar no WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+                d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.73a12.75 12.75 0 0 0 6.33 1.67h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm0 23.38h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.4a10.6 10.6 0 0 1-1.63-5.69c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.87-4.77 10.64-10.63 10.64zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z" />
+        </svg>
+    </a>
+
+    <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>
