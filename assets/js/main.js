@@ -23,7 +23,7 @@ document.addEventListener('click', (e) => {
 });
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 960 && navLinks.classList.contains('active')) {
+  if (window.innerWidth > 1024 && navLinks.classList.contains('active')) {
     navLinks.classList.remove('active');
     menuToggle.setAttribute('aria-expanded', 'false');
   }
@@ -133,9 +133,15 @@ document.querySelectorAll('.select-package').forEach((btn) => {
 const addonsSummaryText = document.getElementById('addonsSummaryText');
 const formAddonsPreview = document.getElementById('formAddonsPreview');
 const formAddonsList = document.getElementById('formAddonsList');
+const addonsCountBadge = document.getElementById('addonsCountBadge');
+const totalAddonsCount = document.querySelectorAll('.toggle-addon').length;
 
 function syncAddonsUI() {
   const list = Array.from(selectedAddons);
+  if (addonsCountBadge) {
+    addonsCountBadge.textContent = list.length > 0 ? `${list.length} ✓` : String(totalAddonsCount);
+    addonsCountBadge.classList.toggle('has-selection', list.length > 0);
+  }
   if (addonsSummaryText) {
     addonsSummaryText.textContent =
       list.length > 0
